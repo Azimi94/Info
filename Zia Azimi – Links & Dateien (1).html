@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zia Azimi – Links &amp; Dateien</title>
+    <meta name="description" content="Offizielle Link-in-Bio-Seite von Zia Azimi (@zia.azimi.94) – Gedanken zu Vernunft, Logik, Moral &amp; alle Links auf einen Blick.">
+    <meta name="theme-color" content="#0b0e1a">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Font: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            background-color: #e6e8ee;
+            color: #111827;
+        }
+
+        /* Bento.me-inspirierter Aurora-Header (Standard ohne eigenes Bannerbild) */
+        .bento-aurora {
+            background-color: #0b0e1a;
+            background-image:
+                radial-gradient(circle at 15% 25%, rgba(99, 102, 241, 0.55) 0%, transparent 50%),
+                radial-gradient(circle at 82% 20%, rgba(217, 70, 239, 0.52) 0%, transparent 48%),
+                radial-gradient(circle at 75% 85%, rgba(34, 211, 238, 0.48) 0%, transparent 50%),
+                radial-gradient(circle at 25% 85%, rgba(139, 92, 246, 0.42) 0%, transparent 55%);
+        }
+
+        /* Sanfte Button-Animationen */
+        .bento-btn {
+            transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1),
+                        box-shadow 0.2s ease,
+                        background-color 0.2s ease;
+        }
+        .bento-btn:hover {
+            transform: translateY(-2px);
+        }
+        .bento-btn:active {
+            transform: scale(0.985);
+        }
+
+        /* Scrollbar im Bearbeitungsmenü dezent halten */
+        .drawer-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .drawer-scroll::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.45);
+            border-radius: 9999px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex justify-center sm:py-8 sm:px-4">
+
+    <!-- Haupt-Container (mobil Vollbild, auf Desktop edel eingerahmt wie Bento.me) -->
+    <div class="w-full max-w-[440px] min-h-screen sm:min-h-0 bg-[#f3f4f6] sm:rounded-[36px] sm:shadow-2xl sm:border sm:border-white/70 overflow-hidden flex flex-col relative">
+
+        <!-- 1. Oberer Header-Bereich (Aurora-Verlauf oder eigenes Bannerbild) -->
+        <header id="profile-header" class="bento-aurora relative pt-5 pb-24 px-5 text-white bg-cover bg-center transition-all duration-300">
+            <!-- Abdunklungs-Overlay bei eigenem Bannerbild für optimale Lesbarkeit -->
+            <div id="header-bg-overlay" class="hidden absolute inset-0 bg-black/40 pointer-events-none"></div>
+
+            <!-- Obere Navigationsleiste -->
+            <div class="relative z-10 flex items-center justify-between">
+                <!-- Kleines Bento-Logo + Name -->
+                <div class="flex items-center gap-2.5">
+                    <div class="w-7 h-7 rounded-lg bg-white/15 backdrop-blur-md border border-white/20 p-1 grid grid-cols-2 gap-0.5 shadow-sm">
+                        <span class="rounded-[3px] bg-blue-500"></span>
+                        <span class="rounded-[3px] bg-fuchsia-500"></span>
+                        <span class="rounded-[3px] bg-rose-500"></span>
+                        <span class="rounded-[3px] bg-emerald-400"></span>
+                    </div>
+                    <span id="header-brand" class="text-sm font-semibold tracking-tight text-white drop-shadow-sm">Zia Azimi</span>
+                </div>
+
+                <!-- Menü-Button (☰) zum Öffnen des Bearbeitungs-Drawers -->
+                <button id="btn-open-drawer" type="button" aria-label="Seite bearbeiten" title="Seite &amp; Bilder bearbeiten"
+                    class="w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md border border-white/20 flex items-center justify-center text-white transition cursor-pointer">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Sanft nach oben gewölbter Übergang zur hellen Fläche -->
+            <svg class="absolute bottom-0 left-0 w-full h-11 text-[#f3f4f6] pointer-events-none" viewBox="0 0 440 44" preserveAspectRatio="none" fill="currentColor">
+                <path d="M0,44 L0,26 Q220,-10 440,26 L440,44 Z"/>
+            </svg>
+        </header>
+
+        <!-- 2. Überlappender runder Avatar mit Direkt-Upload per Klick -->
+        <div class="relative z-10 -mt-20 flex flex-col items-center">
+            <label for="quick-avatar-input" title="Tippen, um Profilbild hochzuladen"
+                class="group relative w-28 h-28 rounded-full bg-white ring-[6px] ring-[#f3f4f6] shadow-lg flex items-center justify-center overflow-hidden cursor-pointer">
+                <div id="avatar-display" class="w-full h-full flex items-center justify-center bg-gradient-to-br from-slate-50 to-slate-100">
+                    <span class="text-5xl font-extrabold tracking-tighter bg-gradient-to-br from-blue-600 via-violet-600 to-rose-500 bg-clip-text text-transparent select-none">Z</span>
+                </div>
+                <!-- Dezentes Hover-/Tipp-Overlay -->
+                <div class="absolute inset-0 bg-black/35 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                    <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                </div>
+                <input id="quick-avatar-input" type="file" accept="image/*" class="sr-only">
+            </label>
+            <!-- Kleines Kamera-Badge unten rechts am Avatar -->
+            <label for="quick-avatar-input" title="Profilbild ändern"
+                class="-mt-7 ml-20 relative z-20 w-8 h-8 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white ring-2 ring-[#f3f4f6] shadow-md flex items-center justify-center cursor-pointer transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 13a3 3 0 11-6 0 3 3 0 016 0z"/>
+                </svg>
+            </label>
+        </div>
+
+        <!-- 3. Hauptbereich: Profil-Infos, Quick-Icons & Link-Liste -->
+        <main class="flex-1 px-5 pt-3 pb-10 flex flex-col">
+            <!-- Name, Handle & Bio -->
+            <section class="text-center">
+                <h1 id="profile-name" class="text-[28px] font-extrabold tracking-tight text-neutral-900 leading-tight">Zia Azimi</h1>
+                <p id="profile-handle" class="mt-0.5 text-sm font-medium text-neutral-500">@zia.azimi.94</p>
+                <p id="profile-bio" class="mt-2.5 text-[14px] leading-relaxed text-neutral-600 max-w-[330px] mx-auto">
+                    Gedanken zu Vernunft, Logik, Moral – alle meine Links &amp; Dateien auf einen Blick.
+                </p>
+            </section>
+
+            <!-- Runde schwarze Schnellzugriffs-Icons (Quick-Icons) -->
+            <section id="quick-icons-row" aria-label="Schnellzugriff" class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                <!-- Dynamisch per JavaScript befüllt -->
+            </section>
+
+            <!-- Haupt-Link- und Datei-Liste im Bento.me-Stil -->
+            <section id="links-container" aria-label="Links und Dateien" class="mt-6 space-y-3">
+                <!-- Dynamisch per JavaScript befüllt -->
+            </section>
+
+            <!-- Dezenter Footer mit Direktzugang zum Bearbeiten -->
+            <footer class="mt-auto pt-8 text-center">
+                <button id="btn-footer-edit" type="button" class="inline-flex items-center gap-1.5 text-xs font-medium text-neutral-400 hover:text-neutral-700 transition cursor-pointer">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                    </svg>
+                    Seite &amp; Bilder bearbeiten
+                </button>
+            </footer>
+        </main>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- BEARBEITUNGSMENÜ (SLIDE-OVER DRAWER)                                  -->
+    <!-- ===================================================================== -->
+    <div id="edit-drawer-backdrop" class="hidden fixed inset-0 z-40 bg-black/50 backdrop-blur-xs transition-opacity"></div>
+    <aside id="edit-drawer" aria-label="Bearbeitungsmenü"
+        class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+
+        <!-- Drawer Header -->
+        <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between bg-white">
+            <div>
+                <h2 class="text-base font-bold text-slate-900">Seite bearbeiten</h2>
+                <p class="text-xs text-slate-500">Alle Änderungen werden automatisch gespeichert</p>
+            </div>
+            <button id="btn-close-drawer" type="button" aria-label="Schließen"
+                class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition cursor-pointer">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </div>
+
+        <!-- Drawer Inhalt -->
+        <div class="flex-1 overflow-y-auto drawer-scroll p-5 space-y-6">
+
+            <!-- BEREICH 1: PROFILBILD & HINTERGRUNDBILD (GANZ OBEN) -->
+            <section class="space-y-4">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">1. Profilbild &amp; Hintergrundbild</h3>
+
+                <!-- Profilbild (Avatar) -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div id="drawer-avatar-preview" class="w-14 h-14 rounded-full bg-white border border-slate-200 overflow-hidden flex items-center justify-center shrink-0 shadow-xs">
+                            <span class="text-xl font-extrabold text-indigo-600">Z</span>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-sm font-semibold text-slate-900">Profilbild (Avatar)</p>
+                            <p class="text-xs text-slate-500">Wird automatisch auf 500×500px optimiert.</p>
+                        </div>
+                    </div>
+
+                    <!-- Großer, barrierefreier Upload-Button (garantiert kompatibel mit iOS/Android/Desktop) -->
+                    <label for="drawer-avatar-file"
+                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold bg-neutral-900 hover:bg-neutral-800 text-white shadow-xs transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/>
+                        </svg>
+                        Profilbild vom Gerät wählen
+                        <input id="drawer-avatar-file" type="file" accept="image/*" class="sr-only">
+                    </label>
+
+                    <!-- Alternative: Bild-URL -->
+                    <div class="flex gap-2">
+                        <input id="edit-avatar-url" type="url" placeholder="Oder Bild-URL einfügen (https://...)"
+                            class="flex-1 min-w-0 rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-neutral-900 focus:outline-none">
+                        <button id="btn-apply-avatar-url" type="button"
+                            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 transition cursor-pointer">
+                            OK
+                        </button>
+                    </div>
+
+                    <button id="btn-remove-avatar" type="button"
+                        class="text-xs font-medium text-rose-600 hover:text-rose-700 hover:underline cursor-pointer">
+                        Profilbild entfernen
+                    </button>
+                </div>
+
+                <!-- Header-Hintergrundbild (Banner) -->
+                <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex items-center gap-3">
+                        <div id="drawer-banner-preview" class="w-20 h-12 rounded-xl bento-aurora border border-slate-200 overflow-hidden shrink-0 bg-cover bg-center"></div>
+                        <div class="min-w-0 flex-1">
+                            <p class="text-sm font-semibold text-slate-900">Header-Hintergrundbild</p>
+                            <p class="text-xs text-slate-500">Optional – ersetzt den Aurora-Verlauf.</p>
+                        </div>
+                    </div>
+
+                    <label for="drawer-banner-file"
+                        class="w-full inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold bg-white border border-slate-300 hover:bg-slate-100 text-slate-800 transition cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        Header-Bild vom Gerät wählen
+                        <input id="drawer-banner-file" type="file" accept="image/*" class="sr-only">
+                    </label>
+
+                    <div class="flex gap-2">
+                        <input id="edit-banner-url" type="url" placeholder="Oder Banner-URL einfügen (https://...)"
+                            class="flex-1 min-w-0 rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-neutral-900 focus:outline-none">
+                        <button id="btn-apply-banner-url" type="button"
+                            class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 transition cursor-pointer">
+                            OK
+                        </button>
+                    </div>
+
+                    <button id="btn-remove-banner" type="button"
+                        class="text-xs font-medium text-rose-600 hover:text-rose-700 hover:underline cursor-pointer">
+                        Header-Bild entfernen (Aurora-Verlauf nutzen)
+                    </button>
+                </div>
+            </section>
+
+            <!-- BEREICH 2: PROFIL-INFOS -->
+            <section class="space-y-3 pt-2 border-t border-slate-100">
+                <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">2. Profil-Infos</h3>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1" for="edit-name">Name</label>
+                    <input id="edit-name" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-neutral-900 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1" for="edit-handle">Benutzername (Handle)</label>
+                    <input id="edit-handle" type="text" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-neutral-900 focus:outline-none">
+                </div>
+                <div>
+                    <label class="block text-xs font-medium text-slate-600 mb-1" for="edit-bio">Beschreibung (Bio)</label>
+                    <textarea id="edit-bio" rows="2" class="w-full rounded-xl border border-slate-200 px-3 py-2 text-sm text-slate-900 focus:border-neutral-900 focus:outline-none"></textarea>
+                </div>
+            </section>
+
+            <!-- BEREICH 3: LINKS & DATEIEN VERWALTEN -->
+            <section class="space-y-3 pt-2 border-t border-slate-100">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400">3. Links &amp; Dateien</h3>
+                    <button id="btn-toggle-add-form" type="button"
+                        class="inline-flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white transition cursor-pointer">
+                        <span>+</span> Neu
+                    </button>
+                </div>
+
+                <!-- Formular: Neuen Link / Datei hinzufügen oder bearbeiten -->
+                <form id="link-form" class="hidden p-4 rounded-2xl bg-slate-50 border border-slate-200 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <span id="link-form-heading" class="text-xs font-bold text-slate-800">Neuen Eintrag hinzufügen</span>
+                        <button id="btn-cancel-link-form" type="button" class="text-xs text-slate-500 hover:text-slate-800 cursor-pointer">Abbrechen</button>
+                    </div>
+                    <input type="hidden" id="link-edit-id">
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 mb-1" for="link-icon">App / Icon</label>
+                            <select id="link-icon" class="w-full rounded-xl bg-white border border-slate-200 px-2.5 py-2 text-xs text-slate-900 focus:border-neutral-900 focus:outline-none">
+                                <option value="instagram">Instagram</option>
+                                <option value="facebook">Facebook</option>
+                                <option value="telegram">Telegram</option>
+                                <option value="youtube">YouTube</option>
+                                <option value="tiktok">TikTok</option>
+                                <option value="whatsapp">WhatsApp</option>
+                                <option value="x">X (Twitter)</option>
+                                <option value="linkedin">LinkedIn</option>
+                                <option value="snapchat">Snapchat</option>
+                                <option value="website">Website</option>
+                                <option value="file">Datei / PDF</option>
+                                <option value="email">E-Mail</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-medium text-slate-600 mb-1" for="link-style">Button-Stil</label>
+                            <select id="link-style" class="w-full rounded-xl bg-white border border-slate-200 px-2.5 py-2 text-xs text-slate-900 focus:border-neutral-900 focus:outline-none">
+                                <option value="light">Hell (Weiß)</option>
+                                <option value="dark">Dunkel (Schwarz)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1" for="link-title">Titel</label>
+                        <input id="link-title" type="text" required placeholder="z. B. Mein YouTube-Kanal"
+                            class="w-full rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-neutral-900 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1" for="link-subtitle">Untertitel (optional)</label>
+                        <input id="link-subtitle" type="text" placeholder="z. B. @zia.azimi.94"
+                            class="w-full rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-neutral-900 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-medium text-slate-600 mb-1" for="link-url">Link-URL (oder E-Mail mit mailto:)</label>
+                        <input id="link-url" type="text" placeholder="https://... oder leer lassen bei Datei-Upload"
+                            class="w-full rounded-xl bg-white border border-slate-200 px-3 py-2 text-xs text-slate-900 focus:border-neutral-900 focus:outline-none">
+                    </div>
+
+                    <!-- Optionale Datei anhängen (PDF, Text, Bild) -->
+                    <div class="p-3 rounded-xl bg-white border border-dashed border-slate-300 space-y-2">
+                        <div class="flex items-center justify-between">
+                            <span class="text-xs font-medium text-slate-700">Oder lokale Datei anhängen (PDF/Bild/Text)</span>
+                            <button id="btn-clear-attached-file" type="button" class="hidden text-[11px] text-rose-600 hover:underline cursor-pointer">Entfernen</button>
+                        </div>
+                        <label for="link-file-upload"
+                            class="w-full inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-800 transition cursor-pointer">
+                            Datei auswählen (max. 2 MB)
+                            <input id="link-file-upload" type="file" accept=".pdf,.txt,.md,image/*" class="sr-only">
+                        </label>
+                        <p id="link-file-status" class="text-[11px] text-slate-500 truncate"></p>
+                    </div>
+
+                    <label class="flex items-center gap-2.5 pt-1 cursor-pointer select-none">
+                        <input id="link-quick" type="checkbox" class="w-4 h-4 rounded border-slate-300 text-neutral-900 focus:ring-neutral-900">
+                        <span class="text-xs font-medium text-slate-700">Als rundes Quick-Icon oben anzeigen</span>
+                    </label>
+
+                    <button type="submit"
+                        class="w-full py-2.5 rounded-xl text-xs font-semibold bg-neutral-900 hover:bg-neutral-800 text-white transition cursor-pointer">
+                        Speichern
+                    </button>
+                </form>
+
+                <!-- Liste der vorhandenen Links -->
+                <div id="drawer-links-list" class="space-y-2">
+                    <!-- Dynamisch per JavaScript befüllt -->
+                </div>
+            </section>
+
+            <!-- BEREICH 4: EXPORT & ZURÜCKSETZEN -->
+            <section class="space-y-3 pt-4 border-t border-slate-200">
+                <button id="btn-export-html" type="button"
+                    class="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-2xl text-sm font-bold bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 hover:opacity-95 text-white shadow-md transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                    </svg>
+                    Fertige Seite als HTML herunterladen
+                </button>
+
+                <div id="reset-confirm-box" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-center space-y-2">
+                    <p class="text-xs font-medium text-rose-800">Alle eigenen Bilder &amp; Links wirklich zurücksetzen?</p>
+                    <div class="flex justify-center gap-2">
+                        <button id="btn-confirm-reset" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-rose-600 text-white hover:bg-rose-700 cursor-pointer">Ja, zurücksetzen</button>
+                        <button id="btn-cancel-reset" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-50 cursor-pointer">Abbrechen</button>
+                    </div>
+                </div>
+
+                <button id="btn-ask-reset" type="button"
+                    class="w-full py-2 text-xs font-medium text-slate-400 hover:text-rose-600 transition cursor-pointer">
+                    Standarddaten wiederherstellen
+                </button>
+            </section>
+        </div>
+    </aside>
+
+    <!-- ===================================================================== -->
+    <!-- DOKUMENT- & DATEI-VORSCHAU MODAL                                      -->
+    <!-- ===================================================================== -->
+    <div id="preview-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+        <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+            <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+                <h3 id="preview-title" class="text-base font-bold text-slate-900 truncate pr-3">Dokument</h3>
+                <button id="btn-close-preview" type="button" aria-label="Vorschau schließen"
+                    class="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center transition cursor-pointer">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="preview-body" class="p-5 overflow-y-auto text-sm leading-relaxed text-slate-700 space-y-3">
+                <!-- Inhalt wird dynamisch eingefügt -->
+            </div>
+            <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex items-center justify-end gap-2">
+                <a id="preview-download-btn" href="#" download class="hidden px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-900 text-white hover:bg-neutral-800 transition">Herunterladen</a>
+                <button id="btn-close-preview-2" type="button" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 hover:bg-slate-300 text-slate-800 transition cursor-pointer">Schließen</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- TOAST-BENACHRICHTIGUNG (KEIN alert()!)                                -->
+    <!-- ===================================================================== -->
+    <div id="toast" role="status" aria-live="polite"
+        class="pointer-events-none fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full bg-neutral-900 text-white text-xs font-semibold shadow-xl opacity-0 translate-y-3 transition-all duration-300">
+        Gespeichert
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- ANWENDUNGSLOGIK                                                       -->
+    <!-- ===================================================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            const STORAGE_KEY = 'zia_bento_links_v2';
+
+            // -----------------------------------------------------------------
+            // 1. APP-ICONS (SVG) & MARKENFARBEN
+            // -----------------------------------------------------------------
+            const ICONS = {
+                instagram: {
+                    label: 'Instagram',
+                    bg: 'bg-gradient-to-tr from-amber-500 via-pink-600 to-purple-600 text-white',
+                    svg: '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zm0 10.162a3.999 3.999 0 110-7.998 3.999 3.999 0 010 7.998zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>'
+                },
+                facebook: {
+                    label: 'Facebook',
+                    bg: 'bg-[#1877F2] text-white',
+                    svg: '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M22.675 0H1.325C.593 0 0 .593 0 1.325v21.351C0 23.407.593 24 1.325 24H12.82v-9.294H9.692v-3.622h3.128V8.413c0-3.1 1.893-4.788 4.659-4.788 1.325 0 2.463.099 2.795.143v3.24l-1.918.001c-1.504 0-1.795.715-1.795 1.763v2.313h3.587l-.467 3.622h-3.12V24h6.116c.73 0 1.323-.593 1.323-1.325V1.325C24 .593 23.407 0 22.675 0z"/></svg>'
+                },
+                telegram: {
+                    label: 'Telegram',
+                    bg: 'bg-[#26A5E4] text-white',
+                    svg: '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 000 12a12 12 0 0012 12 12 12 0 0012-12A12 12 0 0012 0a12 12 0 00-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 01.171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>'
+                },
+                youtube: {
+                    label: 'YouTube',
+                    bg: 'bg-[#FF0000] text-white',
+                    svg: '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 00-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 00.502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 002.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 002.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>'
+                },
+                tiktok: {
+                    label: 'TikTok',
+                    bg: 'bg-neutral-900 text-white',
+                    svg: '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>'
+                },
+                whatsapp: {
+                    label: 'WhatsApp',
+                    bg: 'bg-[#25D366] text-white',
+                    svg: '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564c.173.087.289.129.332.202.043.073.043.423-.101.827zM12 0C5.373 0 0 5.373 0 12c0 2.12.553 4.109 1.522 5.833L0 24l6.335-1.497A11.94 11.94 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0z"/></svg>'
+                },
+                x: {
+                    label: 'X (Twitter)',
+                    bg: 'bg-neutral-900 text-white',
+                    svg: '<svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>'
+                },
+                linkedin: {
+                    label: 'LinkedIn',
+                    bg: 'bg-[#0A66C2] text-white',
+                    svg: '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>'
+                },
+                snapchat: {
+                    label: 'Snapchat',
+                    bg: 'bg-[#FFFC00] text-neutral-900',
+                    svg: '<svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12.206.793c.99 0 4.347.276 5.93 3.821.529 1.193.403 3.219.299 4.847l-.003.06c-.012.18-.022.345-.03.51.075.045.203.09.401.09.3-.016.659-.12 1.033-.301.165-.088.344-.104.464-.104.182 0 .359.029.509.09.45.149.734.479.734.838.015.449-.39.839-1.213 1.168-.089.029-.209.075-.344.119-.45.135-1.139.36-1.333.81-.09.224-.061.524.12.868l.015.015c.06.136 1.526 3.475 4.791 4.014.255.044.435.27.42.509 0 .075-.015.149-.045.225-.24.569-1.273.988-3.146 1.271-.059.091-.12.375-.164.57-.029.179-.074.36-.134.553-.076.271-.27.405-.555.405h-.03c-.135 0-.313-.031-.538-.074-.36-.075-.765-.135-1.273-.135-.3 0-.599.015-.913.074-.6.104-1.123.464-1.723.884-.853.599-1.826 1.288-3.294 1.288-.06 0-.119-.015-.18-.015h-.149c-1.468 0-2.427-.675-3.279-1.288-.599-.42-1.107-.779-1.707-.884-.314-.045-.629-.074-.928-.074-.54 0-.958.089-1.272.149-.211.043-.391.074-.54.074-.374 0-.523-.224-.583-.42-.061-.192-.09-.389-.135-.567-.046-.181-.105-.494-.166-.57-1.918-.222-2.95-.642-3.189-1.226-.031-.063-.052-.15-.055-.225-.015-.243.165-.465.42-.509 3.264-.54 4.73-3.879 4.791-4.02l.016-.029c.18-.345.224-.645.119-.869-.195-.434-.884-.658-1.332-.809-.121-.029-.24-.074-.346-.119-1.107-.435-1.257-.93-1.197-1.273.09-.479.674-.793 1.168-.793.146 0 .27.029.383.074.42.194.789.3 1.104.3.234 0 .384-.06.465-.105l-.046-.569c-.098-1.626-.225-3.651.307-4.837C7.392 1.077 10.739.807 11.727.807l.419-.015h.06z"/></svg>'
+                },
+                website: {
+                    label: 'Website',
+                    bg: 'bg-indigo-600 text-white',
+                    svg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>'
+                },
+                file: {
+                    label: 'Datei / PDF',
+                    bg: 'bg-rose-600 text-white',
+                    svg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>'
+                },
+                email: {
+                    label: 'E-Mail',
+                    bg: 'bg-emerald-600 text-white',
+                    svg: '<svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>'
+                }
+            };
+
+            // -----------------------------------------------------------------
+            // 2. STANDARD-DATEN (VORKONFIGURIERT FÜR ZIA AZIMI)
+            // -----------------------------------------------------------------
+            const DEFAULT_STATE = {
+                profile: {
+                    name: 'Zia Azimi',
+                    handle: '@zia.azimi.94',
+                    bio: 'Gedanken zu Vernunft, Logik, Moral – alle meine Links & Dateien auf einen Blick.',
+                    avatarDataUrl: '',
+                    bannerDataUrl: ''
+                },
+                links: [
+                    {
+                        id: 'doc-gedanken',
+                        icon: 'file',
+                        title: 'Gedanken & Texte (PDF)',
+                        subtitle: 'Dokument direkt öffnen & lesen',
+                        url: '',
+                        style: 'dark',
+                        showInQuickBar: false,
+                        previewText: 'Willkommen in meiner Sammlung zu Vernunft, Logik und Moral.\n\n1. Klares Denken beginnt mit ehrlichen Fragen.\n2. Logik ist kein Selbstzweck, sondern ein Werkzeug für gerechtes Handeln.\n3. Moral entsteht dort, wo Verantwortung über Bequemlichkeit steht.\n\nHinweis: Im Menü (☰) kannst du hier jederzeit deine eigene PDF-, Bild- oder Textdatei hochladen.'
+                    },
+                    {
+                        id: 'doc-ueber-mich',
+                        icon: 'file',
+                        title: 'Über mich – Dokument',
+                        subtitle: 'Kurzprofil & Themen',
+                        url: '',
+                        style: 'light',
+                        showInQuickBar: false,
+                        previewText: 'Hallo, ich bin Zia Azimi (@zia.azimi.94).\n\nAuf meinen Kanälen teile ich Impulse zu Vernunft, Logik, Ethik und dem Alltag. Alle meine offiziellen Profile findest du direkt auf dieser Seite.\n\nDu kannst diesen Text oder die verknüpfte Datei jederzeit im Bearbeitungsmenü (☰) anpassen.'
+                    },
+                    {
+                        id: 'soc-instagram',
+                        icon: 'instagram',
+                        title: 'Instagram',
+                        subtitle: '@zia.azimi.94',
+                        url: 'https://instagram.com/zia.azimi.94',
+                        style: 'light',
+                        showInQuickBar: true
+                    },
+                    {
+                        id: 'soc-facebook',
+                        icon: 'facebook',
+                        title: 'Facebook',
+                        subtitle: 'Offizielle Seite',
+                        url: 'https://facebook.com/',
+                        style: 'light',
+                        showInQuickBar: true
+                    },
+                    {
+                        id: 'soc-telegram',
+                        icon: 'telegram',
+                        title: 'Telegram',
+                        subtitle: 'Kanal & Direktnachrichten',
+                        url: 'https://t.me/',
+                        style: 'light',
+                        showInQuickBar: true
+                    },
+                    {
+                        id: 'soc-youtube',
+                        icon: 'youtube',
+                        title: 'YouTube',
+                        subtitle: 'Videos & Beiträge',
+                        url: 'https://youtube.com/',
+                        style: 'light',
+                        showInQuickBar: true
+                    },
+                    {
+                        id: 'soc-tiktok',
+                        icon: 'tiktok',
+                        title: 'TikTok',
+                        subtitle: 'Kurzvideos',
+                        url: 'https://tiktok.com/',
+                        style: 'light',
+                        showInQuickBar: true
+                    },
+                    {
+                        id: 'soc-whatsapp',
+                        icon: 'whatsapp',
+                        title: 'WhatsApp',
+                        subtitle: 'Direkt kontaktieren',
+                        url: 'https://wa.me/',
+                        style: 'light',
+                        showInQuickBar: false
+                    },
+                    {
+                        id: 'soc-x',
+                        icon: 'x',
+                        title: 'X (Twitter)',
+                        subtitle: 'Kurze Gedanken',
+                        url: 'https://x.com/',
+                        style: 'light',
+                        showInQuickBar: false
+                    },
+                    {
+                        id: 'soc-linkedin',
+                        icon: 'linkedin',
+                        title: 'LinkedIn',
+                        subtitle: 'Berufliches Profil',
+                        url: 'https://linkedin.com/',
+                        style: 'light',
+                        showInQuickBar: false
+                    },
+                    {
+                        id: 'soc-snapchat',
+                        icon: 'snapchat',
+                        title: 'Snapchat',
+                        subtitle: 'Snaps & Stories',
+                        url: 'https://snapchat.com/',
+                        style: 'light',
+                        showInQuickBar: false
+                    },
+                    {
+                        id: 'soc-website',
+                        icon: 'website',
+                        title: 'Website besuchen',
+                        subtitle: 'zia-azimi.de',
+                        url: 'https://example.com',
+                        style: 'dark',
+                        showInQuickBar: false
+                    },
+                    {
+                        id: 'soc-email',
+                        icon: 'email',
+                        title: 'E-Mail senden',
+                        subtitle: 'Direkte Anfrage',
+                        url: 'mailto:kontakt@example.com',
+                        style: 'light',
+                        showInQuickBar: false
+                    }
+                ]
+            };
+
+            let state = loadState();
+            let tempAttachedFile = null; // { name, type, dataUrl } während Formularbearbeitung
+            let toastTimer = null;
+
+            // -----------------------------------------------------------------
+            // 3. HILFSFUNKTIONEN (STORAGE, ESCAPE, TOAST, CANVAS-KOMPRIMIERUNG)
+            // -----------------------------------------------------------------
+            function loadState() {
+                try {
+                    const raw = localStorage.getItem(STORAGE_KEY);
+                    if (!raw) return structuredClone(DEFAULT_STATE);
+                    const parsed = JSON.parse(raw);
+                    if (!parsed || !parsed.profile || !Array.isArray(parsed.links)) {
+                        return structuredClone(DEFAULT_STATE);
+                    }
+                    return parsed;
+                } catch (e) {
+                    console.warn('Konnte gespeicherten Zustand nicht laden:', e);
+                    return structuredClone(DEFAULT_STATE);
+                }
+            }
+
+            function saveState() {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+                    return true;
+                } catch (e) {
+                    console.error('localStorage-Fehler:', e);
+                    showToast('Speicher voll: Bitte ein kleineres Bild oder weniger Dateien wählen.');
+                    return false;
+                }
+            }
+
+            function escapeHtml(str) {
+                return String(str || '')
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+            }
+
+            function showToast(message) {
+                const el = document.getElementById('toast');
+                if (!el) return;
+                el.textContent = message;
+                el.classList.remove('opacity-0', 'translate-y-3');
+                el.classList.add('opacity-100', 'translate-y-0');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    el.classList.remove('opacity-100', 'translate-y-0');
+                    el.classList.add('opacity-0', 'translate-y-3');
+                }, 2800);
+            }
+
+            /**
+             * Komprimiert eine hochgeladene Bilddatei clientseitig per HTML5-Canvas.
+             * Verhindert Abstürze/Speicherfehler bei großen Handy-Fotos (10 MB+).
+             */
+            function compressImageFile(file, options = {}) {
+                const { square = false, maxSize = 500, maxWidth = 1200, quality = 0.85 } = options;
+                return new Promise((resolve, reject) => {
+                    if (!file) {
+                        reject(new Error('Keine Datei ausgewählt.'));
+                        return;
+                    }
+                    if (!file.type || !file.type.startsWith('image/')) {
+                        reject(new Error('Bitte wähle eine gültige Bilddatei (JPG, PNG, WebP) aus.'));
+                        return;
+                    }
+
+                    const reader = new FileReader();
+                    reader.onerror = () => reject(new Error('Die Bilddatei konnte nicht gelesen werden.'));
+                    reader.onload = () => {
+                        const img = new Image();
+                        img.onerror = () => reject(new Error('Dieses Bildformat wird vom Browser nicht unterstützt.'));
+                        img.onload = () => {
+                            try {
+                                const canvas = document.createElement('canvas');
+                                const ctx = canvas.getContext('2d');
+                                if (!ctx) throw new Error('Canvas-Kontext nicht verfügbar.');
+
+                                if (square) {
+                                    // Zentrierter quadratischer Zuschnitt für runden Avatar
+                                    const side = Math.min(img.width, img.height);
+                                    const sx = (img.width - side) / 2;
+                                    const sy = (img.height - side) / 2;
+                                    const outSize = Math.min(maxSize, side);
+                                    canvas.width = outSize;
+                                    canvas.height = outSize;
+                                    ctx.fillStyle = '#ffffff';
+                                    ctx.fillRect(0, 0, outSize, outSize);
+                                    ctx.drawImage(img, sx, sy, side, side, 0, 0, outSize, outSize);
+                                } else {
+                                    // Proportionale Skalierung für Header-Banner
+                                    const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
+                                    canvas.width = Math.max(1, Math.round(img.width * scale));
+                                    canvas.height = Math.max(1, Math.round(img.height * scale));
+                                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                                }
+
+                                const dataUrl = canvas.toDataURL('image/jpeg', quality);
+                                resolve(dataUrl);
+                            } catch (err) {
+                                reject(err);
+                            }
+                        };
+                        img.src = reader.result;
+                    };
+                    reader.readAsDataURL(file);
+                });
+            }
+
+            // -----------------------------------------------------------------
+            // 4. RENDERING DER SEITE & DES BEARBEITUNGSMENÜS
+            // -----------------------------------------------------------------
+            function render() {
+                const { profile, links } = state;
+
+                // Profiltexte aktualisieren
+                document.getElementById('header-brand').textContent = profile.name || 'Zia Azimi';
+                document.getElementById('profile-name').textContent = profile.name || 'Zia Azimi';
+                document.getElementById('profile-handle').textContent = profile.handle || '';
+                document.getElementById('profile-bio').textContent = profile.bio || '';
+
+                // Avatar rendern (Hauptseite + Drawer-Vorschau)
+                const initial = (profile.name || 'Z').trim().charAt(0).toUpperCase() || 'Z';
+                const avatarFallback = `<span class="text-5xl font-extrabold tracking-tighter bg-gradient-to-br from-blue-600 via-violet-600 to-rose-500 bg-clip-text text-transparent select-none">${escapeHtml(initial)}</span>`;
+                const drawerFallback = `<span class="text-xl font-extrabold text-indigo-600 select-none">${escapeHtml(initial)}</span>`;
+
+                const avatarDisplay = document.getElementById('avatar-display');
+                const drawerAvatar = document.getElementById('drawer-avatar-preview');
+                if (profile.avatarDataUrl) {
+                    const imgHtml = `<img src="${escapeHtml(profile.avatarDataUrl)}" alt="${escapeHtml(profile.name)}" class="w-full h-full object-cover">`;
+                    avatarDisplay.innerHTML = imgHtml;
+                    drawerAvatar.innerHTML = imgHtml;
+                    avatarDisplay.querySelector('img').onerror = () => { avatarDisplay.innerHTML = avatarFallback; };
+                    drawerAvatar.querySelector('img').onerror = () => { drawerAvatar.innerHTML = drawerFallback; };
+                } else {
+                    avatarDisplay.innerHTML = avatarFallback;
+                    drawerAvatar.innerHTML = drawerFallback;
+                }
+
+                // Header-Banner rendern (Hauptseite + Drawer-Vorschau)
+                const headerEl = document.getElementById('profile-header');
+                const headerOverlay = document.getElementById('header-bg-overlay');
+                const drawerBanner = document.getElementById('drawer-banner-preview');
+                if (profile.bannerDataUrl) {
+                    const bgVal = `url("${profile.bannerDataUrl.replace(/"/g, '\\"')}")`;
+                    headerEl.style.backgroundImage = bgVal;
+                    drawerBanner.style.backgroundImage = bgVal;
+                    headerOverlay.classList.remove('hidden');
+                } else {
+                    headerEl.style.backgroundImage = '';
+                    drawerBanner.style.backgroundImage = '';
+                    headerOverlay.classList.add('hidden');
+                }
+
+                // Schnellzugriffs-Icons (runde schwarze Buttons)
+                const quickRow = document.getElementById('quick-icons-row');
+                const quickItems = links.filter(item => item.showInQuickBar);
+                if (quickItems.length === 0) {
+                    quickRow.classList.add('hidden');
+                } else {
+                    quickRow.classList.remove('hidden');
+                    quickRow.innerHTML = quickItems.map(item => {
+                        const meta = ICONS[item.icon] || ICONS.website;
+                        return `
+                            <button type="button" data-open-link="${escapeHtml(item.id)}" title="${escapeHtml(item.title)}" aria-label="${escapeHtml(item.title)}"
+                                class="bento-btn w-11 h-11 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white shadow-sm flex items-center justify-center cursor-pointer">
+                                ${meta.svg}
+                            </button>
+                        `;
+                    }).join('');
+                }
+
+                // Haupt-Link- und Datei-Liste
+                const linksContainer = document.getElementById('links-container');
+                linksContainer.innerHTML = links.map(item => {
+                    const meta = ICONS[item.icon] || ICONS.website;
+                    const isDark = item.style === 'dark';
+                    const cardClasses = isDark
+                        ? 'bg-[#111214] text-white border border-neutral-800 shadow-md'
+                        : 'bg-white text-neutral-900 border border-neutral-200/90 shadow-xs';
+                    const subClasses = isDark ? 'text-neutral-400' : 'text-neutral-500';
+                    const arrowClasses = isDark ? 'text-neutral-400' : 'text-neutral-400';
+
+                    const rightIcon = (item.fileDataUrl || item.previewText)
+                        ? '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/></svg>'
+                        : '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>';
+
+                    return `
+                        <button type="button" data-open-link="${escapeHtml(item.id)}"
+                            class="bento-btn w-full rounded-2xl px-4 py-3.5 flex items-center gap-3.5 text-left cursor-pointer ${cardClasses}">
+                            <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs ${meta.bg}">
+                                ${meta.svg}
+                            </span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-[15px] font-semibold leading-snug truncate">${escapeHtml(item.title)}</span>
+                                ${item.subtitle ? `<span class="block text-xs truncate mt-0.5 ${subClasses}">${escapeHtml(item.subtitle)}</span>` : ''}
+                            </span>
+                            <span class="${arrowClasses}">${rightIcon}</span>
+                        </button>
+                    `;
+                }).join('');
+
+                // Drawer-Link-Verwaltung rendern
+                const drawerList = document.getElementById('drawer-links-list');
+                drawerList.innerHTML = links.map((item, idx) => {
+                    const meta = ICONS[item.icon] || ICONS.website;
+                    return `
+                        <div class="p-2.5 rounded-xl bg-white border border-slate-200 flex items-center gap-2.5">
+                            <span class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${meta.bg}">
+                                ${meta.svg}
+                            </span>
+                            <div class="min-w-0 flex-1">
+                                <p class="text-xs font-semibold text-slate-900 truncate">${escapeHtml(item.title)}</p>
+                                <p class="text-[11px] text-slate-400 truncate">${item.fileDataUrl ? 'Angehängte Datei' : (item.url || 'Vorschau-Dokument')}</p>
+                            </div>
+                            <div class="flex items-center gap-1 shrink-0">
+                                <button type="button" data-move-up="${idx}" ${idx === 0 ? 'disabled' : ''} title="Nach oben"
+                                    class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-700 flex items-center justify-center text-xs cursor-pointer">↑</button>
+                                <button type="button" data-move-down="${idx}" ${idx === links.length - 1 ? 'disabled' : ''} title="Nach unten"
+                                    class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 disabled:opacity-35 text-slate-700 flex items-center justify-center text-xs cursor-pointer">↓</button>
+                                <button type="button" data-edit-item="${escapeHtml(item.id)}" title="Bearbeiten"
+                                    class="w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center text-xs cursor-pointer">✎</button>
+                                <button type="button" data-delete-item="${escapeHtml(item.id)}" title="Löschen"
+                                    class="w-7 h-7 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 flex items-center justify-center text-xs cursor-pointer">✕</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // -----------------------------------------------------------------
+            // 5. LINK / DOKUMENT ÖFFNEN & VORSCHAU-MODAL
+            // -----------------------------------------------------------------
+            function handleOpenLink(id) {
+                const item = state.links.find(l => l.id === id);
+                if (!item) return;
+
+                // Fall A: Angehängte Datei oder eingebautes Dokument -> Vorschau-Modal
+                if (item.fileDataUrl || item.previewText) {
+                    openPreviewModal(item);
+                    return;
+                }
+
+                // Fall B: Externe URL oder E-Mail
+                if (item.url) {
+                    const url = item.url.trim();
+                    if (url.startsWith('mailto:') || url.startsWith('tel:')) {
+                        window.location.href = url;
+                    } else {
+                        const finalUrl = /^https?:\/\//i.test(url) ? url : 'https://' + url;
+                        window.open(finalUrl, '_blank', 'noopener,noreferrer');
+                    }
+                } else {
+                    showToast('Noch kein Link hinterlegt – im Menü (☰) ergänzen.');
+                }
+            }
+
+            function openPreviewModal(item) {
+                const modal = document.getElementById('preview-modal');
+                const titleEl = document.getElementById('preview-title');
+                const bodyEl = document.getElementById('preview-body');
+                const dlBtn = document.getElementById('preview-download-btn');
+
+                titleEl.textContent = item.title || 'Dokument';
+                dlBtn.classList.add('hidden');
+
+                if (item.fileDataUrl) {
+                    dlBtn.href = item.fileDataUrl;
+                    dlBtn.download = item.fileName || 'datei';
+                    dlBtn.classList.remove('hidden');
+
+                    if (item.fileType && item.fileType.startsWith('image/')) {
+                        bodyEl.innerHTML = `<img src="${escapeHtml(item.fileDataUrl)}" alt="${escapeHtml(item.title)}" class="w-full rounded-xl border border-slate-200">`;
+                    } else if (item.fileType === 'application/pdf') {
+                        bodyEl.innerHTML = `
+                            <iframe src="${escapeHtml(item.fileDataUrl)}" class="w-full h-80 rounded-xl border border-slate-200"></iframe>
+                            <p class="text-xs text-slate-500">Falls dein Browser die PDF-Vorschau blockiert, nutze einfach „Herunterladen“.</p>
+                        `;
+                    } else {
+                        bodyEl.innerHTML = `<p class="text-sm text-slate-700">Datei <strong>${escapeHtml(item.fileName || item.title)}</strong> ist bereit zum Herunterladen.</p>`;
+                    }
+                } else {
+                    const paragraphs = String(item.previewText || '').split('\n\n').map(p =>
+                        `<p>${escapeHtml(p).replace(/\n/g, '<br>')}</p>`
+                    ).join('');
+                    bodyEl.innerHTML = paragraphs;
+                }
+
+                modal.classList.remove('hidden');
+            }
+
+            function closePreviewModal() {
+                document.getElementById('preview-modal').classList.add('hidden');
+            }
+
+            // -----------------------------------------------------------------
+            // 6. BILD-UPLOAD HANDLER (PROFILBILD & HEADER-BANNER)
+            // -----------------------------------------------------------------
+            async function handleAvatarUpload(file, inputEl) {
+                if (!file) return;
+                try {
+                    showToast('Profilbild wird optimiert...');
+                    const dataUrl = await compressImageFile(file, { square: true, maxSize: 500, quality: 0.85 });
+                    state.profile.avatarDataUrl = dataUrl;
+                    if (saveState()) {
+                        render();
+                        showToast('Profilbild erfolgreich gespeichert!');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    showToast(err.message || 'Fehler beim Hochladen des Profilbilds.');
+                } finally {
+                    if (inputEl) inputEl.value = '';
+                }
+            }
+
+            async function handleBannerUpload(file, inputEl) {
+                if (!file) return;
+                try {
+                    showToast('Header-Bild wird optimiert...');
+                    const dataUrl = await compressImageFile(file, { square: false, maxWidth: 1200, quality: 0.85 });
+                    state.profile.bannerDataUrl = dataUrl;
+                    if (saveState()) {
+                        render();
+                        showToast('Header-Bild erfolgreich gespeichert!');
+                    }
+                } catch (err) {
+                    console.error(err);
+                    showToast(err.message || 'Fehler beim Hochladen des Header-Bilds.');
+                } finally {
+                    if (inputEl) inputEl.value = '';
+                }
+            }
+
+            // -----------------------------------------------------------------
+            // 7. DRAWER & FORMULAR-STEUERUNG
+            // -----------------------------------------------------------------
+            function openDrawer() {
+                document.getElementById('edit-name').value = state.profile.name || '';
+                document.getElementById('edit-handle').value = state.profile.handle || '';
+                document.getElementById('edit-bio').value = state.profile.bio || '';
+                document.getElementById('edit-avatar-url').value = (state.profile.avatarDataUrl && !state.profile.avatarDataUrl.startsWith('data:')) ? state.profile.avatarDataUrl : '';
+                document.getElementById('edit-banner-url').value = (state.profile.bannerDataUrl && !state.profile.bannerDataUrl.startsWith('data:')) ? state.profile.bannerDataUrl : '';
+
+                document.getElementById('edit-drawer-backdrop').classList.remove('hidden');
+                document.getElementById('edit-drawer').classList.remove('translate-x-full');
+            }
+
+            function closeDrawer() {
+                document.getElementById('edit-drawer').classList.add('translate-x-full');
+                document.getElementById('edit-drawer-backdrop').classList.add('hidden');
+            }
+
+            function resetLinkForm() {
+                const form = document.getElementById('link-form');
+                form.reset();
+                document.getElementById('link-edit-id').value = '';
+                document.getElementById('link-form-heading').textContent = 'Neuen Eintrag hinzufügen';
+                tempAttachedFile = null;
+                document.getElementById('link-file-status').textContent = '';
+                document.getElementById('btn-clear-attached-file').classList.add('hidden');
+            }
+
+            // -----------------------------------------------------------------
+            // 8. EIGENSTÄNDIGER HTML-EXPORT (OHNE BEARBEITUNGSMENÜ)
+            // -----------------------------------------------------------------
+            function exportStandaloneHtml() {
+                const { profile, links } = state;
+                const initial = (profile.name || 'Z').trim().charAt(0).toUpperCase() || 'Z';
+
+                const avatarHtml = profile.avatarDataUrl
+                    ? `<img src="${escapeHtml(profile.avatarDataUrl)}" alt="${escapeHtml(profile.name)}" class="w-full h-full object-cover">`
+                    : `<span class="text-5xl font-extrabold tracking-tighter bg-gradient-to-br from-blue-600 via-violet-600 to-rose-500 bg-clip-text text-transparent">${escapeHtml(initial)}</span>`;
+
+                const headerStyle = profile.bannerDataUrl
+                    ? `style="background-image:url('${profile.bannerDataUrl.replace(/'/g, "\\'")}');"`
+                    : '';
+
+                const quickItems = links.filter(l => l.showInQuickBar);
+                const quickHtml = quickItems.length ? `
+                    <section class="mt-5 flex flex-wrap items-center justify-center gap-3">
+                        ${quickItems.map(item => {
+                            const meta = ICONS[item.icon] || ICONS.website;
+                            return `<button type="button" onclick="openItem('${escapeHtml(item.id)}')" title="${escapeHtml(item.title)}" class="bento-btn w-11 h-11 rounded-full bg-neutral-900 hover:bg-neutral-800 text-white shadow-sm flex items-center justify-center cursor-pointer">${meta.svg}</button>`;
+                        }).join('')}
+                    </section>` : '';
+
+                const linksHtml = links.map(item => {
+                    const meta = ICONS[item.icon] || ICONS.website;
+                    const isDark = item.style === 'dark';
+                    const cardClasses = isDark
+                        ? 'bg-[#111214] text-white border border-neutral-800 shadow-md'
+                        : 'bg-white text-neutral-900 border border-neutral-200/90 shadow-xs';
+                    const subClasses = isDark ? 'text-neutral-400' : 'text-neutral-500';
+                    return `
+                        <button type="button" onclick="openItem('${escapeHtml(item.id)}')" class="bento-btn w-full rounded-2xl px-4 py-3.5 flex items-center gap-3.5 text-left cursor-pointer ${cardClasses}">
+                            <span class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${meta.bg}">${meta.svg}</span>
+                            <span class="min-w-0 flex-1">
+                                <span class="block text-[15px] font-semibold leading-snug truncate">${escapeHtml(item.title)}</span>
+                                ${item.subtitle ? `<span class="block text-xs truncate mt-0.5 ${subClasses}">${escapeHtml(item.subtitle)}</span>` : ''}
+                            </span>
+                            <span class="text-neutral-400"><svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg></span>
+                        </button>`;
+                }).join('');
+
+                const serializedLinks = JSON.stringify(links).replace(/<\/script>/gi, '<\\/script>');
+
+                const html = `<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>${escapeHtml(profile.name)} – Links</title>
+<script src="https://cdn.tailwindcss.com"><\/script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+body{font-family:'Inter',system-ui,sans-serif;background:#e6e8ee;color:#111827}
+.bento-aurora{background-color:#0b0e1a;background-image:radial-gradient(circle at 15% 25%,rgba(99,102,241,.55) 0%,transparent 50%),radial-gradient(circle at 82% 20%,rgba(217,70,239,.52) 0%,transparent 48%),radial-gradient(circle at 75% 85%,rgba(34,211,238,.48) 0%,transparent 50%)}
+.bento-btn{transition:transform .2s ease}.bento-btn:hover{transform:translateY(-2px)}
+</style>
+</head>
+<body class="min-h-screen flex justify-center sm:py-8 sm:px-4">
+<div class="w-full max-w-[440px] min-h-screen sm:min-h-0 bg-[#f3f4f6] sm:rounded-[36px] sm:shadow-2xl overflow-hidden flex flex-col">
+    <header class="bento-aurora relative pt-5 pb-24 px-5 text-white bg-cover bg-center" ${headerStyle}>
+        ${profile.bannerDataUrl ? '<div class="absolute inset-0 bg-black/40 pointer-events-none"></div>' : ''}
+        <div class="relative z-10 flex items-center gap-2.5">
+            <div class="w-7 h-7 rounded-lg bg-white/15 backdrop-blur-md border border-white/20 p-1 grid grid-cols-2 gap-0.5"><span class="rounded-[3px] bg-blue-500"></span><span class="rounded-[3px] bg-fuchsia-500"></span><span class="rounded-[3px] bg-rose-500"></span><span class="rounded-[3px] bg-emerald-400"></span></div>
+            <span class="text-sm font-semibold">${escapeHtml(profile.name)}</span>
+        </div>
+        <svg class="absolute bottom-0 left-0 w-full h-11 text-[#f3f4f6]" viewBox="0 0 440 44" preserveAspectRatio="none" fill="currentColor"><path d="M0,44 L0,26 Q220,-10 440,26 L440,44 Z"/></svg>
+    </header>
+    <div class="relative z-10 -mt-20 flex justify-center">
+        <div class="w-28 h-28 rounded-full bg-white ring-[6px] ring-[#f3f4f6] shadow-lg flex items-center justify-center overflow-hidden">${avatarHtml}</div>
+    </div>
+    <main class="flex-1 px-5 pt-4 pb-10">
+        <section class="text-center">
+            <h1 class="text-[28px] font-extrabold tracking-tight text-neutral-900">${escapeHtml(profile.name)}</h1>
+            <p class="mt-0.5 text-sm font-medium text-neutral-500">${escapeHtml(profile.handle)}</p>
+            <p class="mt-2.5 text-[14px] leading-relaxed text-neutral-600 max-w-[330px] mx-auto">${escapeHtml(profile.bio)}</p>
+        </section>
+        ${quickHtml}
+        <section class="mt-6 space-y-3">${linksHtml}</section>
+    </main>
+</div>
+<div id="modal" class="hidden fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4" onclick="if(event.target===this)this.classList.add('hidden')">
+    <div class="w-full max-w-md bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[85vh]">
+        <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+            <h3 id="m-title" class="text-base font-bold text-slate-900"></h3>
+            <button onclick="document.getElementById('modal').classList.add('hidden')" class="w-8 h-8 rounded-full bg-slate-100 text-slate-700 cursor-pointer">✕</button>
+        </div>
+        <div id="m-body" class="p-5 overflow-y-auto text-sm leading-relaxed text-slate-700 space-y-3"></div>
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-100 flex justify-end gap-2">
+            <a id="m-dl" href="#" download class="hidden px-4 py-2 rounded-xl text-xs font-semibold bg-neutral-900 text-white">Herunterladen</a>
+            <button onclick="document.getElementById('modal').classList.add('hidden')" class="px-4 py-2 rounded-xl text-xs font-semibold bg-slate-200 text-slate-800 cursor-pointer">Schließen</button>
+        </div>
+    </div>
+</div>
+<script>
+const ITEMS=${serializedLinks};
+function openItem(id){
+    const it=ITEMS.find(x=>x.id===id); if(!it)return;
+    if(it.fileDataUrl||it.previewText){
+        document.getElementById('m-title').textContent=it.title||'Dokument';
+        const dl=document.getElementById('m-dl'); dl.classList.add('hidden');
+        const body=document.getElementById('m-body');
+        if(it.fileDataUrl){
+            dl.href=it.fileDataUrl; dl.download=it.fileName||'datei'; dl.classList.remove('hidden');
+            if(it.fileType&&it.fileType.startsWith('image/')) body.innerHTML='<img src="'+it.fileDataUrl+'" class="w-full rounded-xl">';
+            else if(it.fileType==='application/pdf') body.innerHTML='<iframe src="'+it.fileDataUrl+'" class="w-full h-80 rounded-xl border"></iframe>';
+            else body.innerHTML='<p>Datei bereit zum Herunterladen.</p>';
+        } else {
+            body.innerHTML=String(it.previewText).split('\\n\\n').map(p=>'<p>'+p.replace(/</g,'&lt;').replace(/\\n/g,'<br>')+'</p>').join('');
+        }
+        document.getElementById('modal').classList.remove('hidden');
+        return;
+    }
+    if(it.url){
+        if(it.url.startsWith('mailto:')||it.url.startsWith('tel:')) location.href=it.url;
+        else window.open(/^https?:\\/\\//i.test(it.url)?it.url:'https://'+it.url,'_blank','noopener,noreferrer');
+    }
+}
+<\/script>
+</body>
+</html>`;
+
+                const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'zia-azimi-links.html';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                setTimeout(() => URL.revokeObjectURL(url), 1000);
+                showToast('HTML-Datei wurde heruntergeladen!');
+            }
+
+            // -----------------------------------------------------------------
+            // 9. EVENT-LISTENER VERKNÜPFEN
+            // -----------------------------------------------------------------
+            document.getElementById('btn-open-drawer').addEventListener('click', openDrawer);
+            document.getElementById('btn-footer-edit').addEventListener('click', openDrawer);
+            document.getElementById('btn-close-drawer').addEventListener('click', closeDrawer);
+            document.getElementById('edit-drawer-backdrop').addEventListener('click', closeDrawer);
+
+            document.getElementById('btn-close-preview').addEventListener('click', closePreviewModal);
+            document.getElementById('btn-close-preview-2').addEventListener('click', closePreviewModal);
+            document.getElementById('preview-modal').addEventListener('click', (e) => {
+                if (e.target.id === 'preview-modal') closePreviewModal();
+            });
+
+            // Klicks auf Quick-Icons & Link-Buttons (Event Delegation)
+            document.getElementById('quick-icons-row').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-open-link]');
+                if (btn) handleOpenLink(btn.dataset.openLink);
+            });
+            document.getElementById('links-container').addEventListener('click', (e) => {
+                const btn = e.target.closest('[data-open-link]');
+                if (btn) handleOpenLink(btn.dataset.openLink);
+            });
+
+            // Profilbild-Upload (sowohl Direktklick auf Avatar als auch im Menü)
+            document.getElementById('quick-avatar-input').addEventListener('change', (e) => {
+                handleAvatarUpload(e.target.files[0], e.target);
+            });
+            document.getElementById('drawer-avatar-file').addEventListener('change', (e) => {
+                handleAvatarUpload(e.target.files[0], e.target);
+            });
+            document.getElementById('btn-apply-avatar-url').addEventListener('click', () => {
+                const url = document.getElementById('edit-avatar-url').value.trim();
+                if (!url) return showToast('Bitte eine gültige Bild-URL eingeben.');
+                state.profile.avatarDataUrl = url;
+                if (saveState()) { render(); showToast('Profilbild-URL übernommen!'); }
+            });
+            document.getElementById('btn-remove-avatar').addEventListener('click', () => {
+                state.profile.avatarDataUrl = '';
+                document.getElementById('edit-avatar-url').value = '';
+                saveState(); render(); showToast('Profilbild entfernt.');
+            });
+
+            // Header-Banner-Upload
+            document.getElementById('drawer-banner-file').addEventListener('change', (e) => {
+                handleBannerUpload(e.target.files[0], e.target);
+            });
+            document.getElementById('btn-apply-banner-url').addEventListener('click', () => {
+                const url = document.getElementById('edit-banner-url').value.trim();
+                if (!url) return showToast('Bitte eine gültige Banner-URL eingeben.');
+                state.profile.bannerDataUrl = url;
+                if (saveState()) { render(); showToast('Header-URL übernommen!'); }
+            });
+            document.getElementById('btn-remove-banner').addEventListener('click', () => {
+                state.profile.bannerDataUrl = '';
+                document.getElementById('edit-banner-url').value = '';
+                saveState(); render(); showToast('Aurora-Verlauf wiederhergestellt.');
+            });
+
+            // Live-Bearbeitung Profil-Infos
+            document.getElementById('edit-name').addEventListener('input', (e) => {
+                state.profile.name = e.target.value;
+                saveState(); render();
+            });
+            document.getElementById('edit-handle').addEventListener('input', (e) => {
+                state.profile.handle = e.target.value;
+                saveState(); render();
+            });
+            document.getElementById('edit-bio').addEventListener('input', (e) => {
+                state.profile.bio = e.target.value;
+                saveState(); render();
+            });
+
+            // Link-Formular öffnen/schließen
+            document.getElementById('btn-toggle-add-form').addEventListener('click', () => {
+                const form = document.getElementById('link-form');
+                resetLinkForm();
+                form.classList.toggle('hidden');
+            });
+            document.getElementById('btn-cancel-link-form').addEventListener('click', () => {
+                resetLinkForm();
+                document.getElementById('link-form').classList.add('hidden');
+            });
+
+            // Datei an Link anhängen
+            document.getElementById('link-file-upload').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (!file) return;
+                if (file.size > 2 * 1024 * 1024) {
+                    showToast('Datei ist größer als 2 MB. Bitte eine kleinere Datei wählen.');
+                    e.target.value = '';
+                    return;
+                }
+                const reader = new FileReader();
+                reader.onload = () => {
+                    tempAttachedFile = { name: file.name, type: file.type, dataUrl: reader.result };
+                    document.getElementById('link-file-status').textContent = 'Ausgewählt: ' + file.name;
+                    document.getElementById('btn-clear-attached-file').classList.remove('hidden');
+                };
+                reader.onerror = () => showToast('Datei konnte nicht gelesen werden.');
+                reader.readAsDataURL(file);
+                e.target.value = '';
+            });
+
+            document.getElementById('btn-clear-attached-file').addEventListener('click', () => {
+                tempAttachedFile = null;
+                document.getElementById('link-file-status').textContent = '';
+                document.getElementById('btn-clear-attached-file').classList.add('hidden');
+            });
+
+            // Link speichern (Neu oder Bearbeiten)
+            document.getElementById('link-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const editId = document.getElementById('link-edit-id').value;
+                const payload = {
+                    icon: document.getElementById('link-icon').value,
+                    style: document.getElementById('link-style').value,
+                    title: document.getElementById('link-title').value.trim(),
+                    subtitle: document.getElementById('link-subtitle').value.trim(),
+                    url: document.getElementById('link-url').value.trim(),
+                    showInQuickBar: document.getElementById('link-quick').checked
+                };
+
+                if (!payload.title) return;
+
+                if (editId) {
+                    const idx = state.links.findIndex(l => l.id === editId);
+                    if (idx !== -1) {
+                        const updated = { ...state.links[idx], ...payload };
+                        if (tempAttachedFile) {
+                            updated.fileName = tempAttachedFile.name;
+                            updated.fileType = tempAttachedFile.type;
+                            updated.fileDataUrl = tempAttachedFile.dataUrl;
+                        }
+                        state.links[idx] = updated;
+                    }
+                } else {
+                    const newItem = {
+                        id: 'item-' + Date.now(),
+                        ...payload
+                    };
+                    if (tempAttachedFile) {
+                        newItem.fileName = tempAttachedFile.name;
+                        newItem.fileType = tempAttachedFile.type;
+                        newItem.fileDataUrl = tempAttachedFile.dataUrl;
+                    }
+                    state.links.push(newItem);
+                }
+
+                if (saveState()) {
+                    render();
+                    resetLinkForm();
+                    document.getElementById('link-form').classList.add('hidden');
+                    showToast('Eintrag gespeichert!');
+                }
+            });
+
+            // Sortieren, Bearbeiten & Löschen im Drawer
+            document.getElementById('drawer-links-list').addEventListener('click', (e) => {
+                const upBtn = e.target.closest('[data-move-up]');
+                if (upBtn) {
+                    const i = Number(upBtn.dataset.moveUp);
+                    if (i > 0) {
+                        [state.links[i - 1], state.links[i]] = [state.links[i], state.links[i - 1]];
+                        saveState(); render();
+                    }
+                    return;
+                }
+                const downBtn = e.target.closest('[data-move-down]');
+                if (downBtn) {
+                    const i = Number(downBtn.dataset.moveDown);
+                    if (i < state.links.length - 1) {
+                        [state.links[i], state.links[i + 1]] = [state.links[i + 1], state.links[i]];
+                        saveState(); render();
+                    }
+                    return;
+                }
+                const delBtn = e.target.closest('[data-delete-item]');
+                if (delBtn) {
+                    state.links = state.links.filter(l => l.id !== delBtn.dataset.deleteItem);
+                    saveState(); render(); showToast('Eintrag gelöscht.');
+                    return;
+                }
+                const editBtn = e.target.closest('[data-edit-item]');
+                if (editBtn) {
+                    const item = state.links.find(l => l.id === editBtn.dataset.editItem);
+                    if (!item) return;
+                    document.getElementById('link-edit-id').value = item.id;
+                    document.getElementById('link-icon').value = item.icon || 'website';
+                    document.getElementById('link-style').value = item.style || 'light';
+                    document.getElementById('link-title').value = item.title || '';
+                    document.getElementById('link-subtitle').value = item.subtitle || '';
+                    document.getElementById('link-url').value = item.url || '';
+                    document.getElementById('link-quick').checked = !!item.showInQuickBar;
+                    document.getElementById('link-form-heading').textContent = 'Eintrag bearbeiten';
+                    tempAttachedFile = null;
+                    document.getElementById('link-file-status').textContent = item.fileName ? ('Aktuelle Datei: ' + item.fileName) : '';
+                    document.getElementById('btn-clear-attached-file').classList.add('hidden');
+                    document.getElementById('link-form').classList.remove('hidden');
+                    document.getElementById('link-form').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }
+            });
+
+            // Export & Zurücksetzen
+            document.getElementById('btn-export-html').addEventListener('click', exportStandaloneHtml);
+            document.getElementById('btn-ask-reset').addEventListener('click', () => {
+                document.getElementById('reset-confirm-box').classList.remove('hidden');
+            });
+            document.getElementById('btn-cancel-reset').addEventListener('click', () => {
+                document.getElementById('reset-confirm-box').classList.add('hidden');
+            });
+            document.getElementById('btn-confirm-reset').addEventListener('click', () => {
+                state = structuredClone(DEFAULT_STATE);
+                saveState();
+                render();
+                document.getElementById('reset-confirm-box').classList.add('hidden');
+                showToast('Standarddaten wiederhergestellt.');
+            });
+
+            // Initiales Rendering
+            render();
+        })();
+    </script>
+</body>
+</html>
